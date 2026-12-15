@@ -1,18 +1,18 @@
-# 👋🧩 Morphe Patches template
+# Google Phone Enhancement Patches
 
-Template repository for Morphe Patches.
+Morphe patches for Google Phone (`com.google.android.dialer`).
 
 ## ❓ About
 
-Patches for apps I like.
+Independent, toggleable patches for Google Phone that improve in-call and dialer smoothness, shorten incoming-call presentation, apply Material 3-style in-call button treatment, and optionally relax device-feature requirements or redirect manual recording to ShizuCallRecorder.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+Supported targets are Google Phone `248.0.1022333004` (standard APK), `248.0.1033038984-downloadable` (non-Pixel), and the experimental `249.0.1032220020-publicbeta-pixel2026` build. All patches declare `minSdk = 30`. Package identity, `InCallService`, telecom registration, provider authorities and default-dialer routing are never changed.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repository URL to Morphe Manager: https://github.com/MoHamed-B-M/Google-phone-enhancement
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=MoHamed-B-M/Google-phone-enhancement">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -32,34 +32,17 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 
 &nbsp;
 
-## 🚀 Getting development started
+## 🚀 Development and releases
 
-To start using this template, follow these steps:
+- All development happens on `dev`; stable releases are created only after merging `dev` into `main`.
+- GitHub Actions (`release.yml`) performs the Gradle build, patch-list generation and release publishing. Do not create or upload releases manually.
+- Use [semantic commit](https://kapeli.com/cheat_sheets/Semantic_Commits.docset/Contents/Resources/Documents/index) messages: `feat:`, `fix:`, `perf:`, `bump:` or `chore:`.
+- `feat:` and `perf:` / `fix:` / `bump:` commits create a pre-release from `dev`; stable releases come from `main`.
+- Users can test pre-releases by enabling `pre-release` for this source in Morphe Manager.
+- Release signing uses `morphe-signing.pub` in the repository and the `MORPHE_SIGNING_KEY` Actions secret. The private key is never committed and is gitignored.
+- Do not manually edit generated files: `patches-list.json`, `patches-bundle.json`, `PATCHES.md` or `CHANGELOG.md`.
 
-1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
-   [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
-   imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
-   Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
-   1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
-   2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
-   3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
-      Settings > Secrets and variables > Actions, then keep a backup of it somewhere safe and delete the file.
-
-   Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
-   users then have to confirm the new key in Morphe Manager before they get your next release.
-
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
-
-🎉 You are now ready to start creating patches!
+🎉 Patches are built and published by GitHub Actions.
 
 ## 🧑‍💻 Dev usage
 
@@ -147,4 +130,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Google Phone Enhancement Patches are licensed under the [GNU General Public License v3.0](LICENSE)

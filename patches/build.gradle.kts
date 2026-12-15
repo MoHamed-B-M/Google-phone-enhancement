@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "io.github.mohamedbm.googlephone"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Google Phone Enhancement Patches"
+        description = "Performance, Material 3 in-call UI, incoming-call speed, and optional Shizu call recording patches for Google Phone."
+        source = "https://github.com/MoHamed-B-M/Google-phone-enhancement.git"
+        author = "MoHamed-B-M"
+        contact = "https://github.com/MoHamed-B-M"
+        website = "https://github.com/MoHamed-B-M/Google-phone-enhancement"
         license = "GPLv3"
     }
 }
