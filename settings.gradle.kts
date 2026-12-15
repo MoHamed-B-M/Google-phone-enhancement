@@ -1,4 +1,4 @@
-rootProject.name = "morphe-patches-template"
+rootProject.name = "google-phone-enhancement-patches"
 
 pluginManagement {
     repositories {

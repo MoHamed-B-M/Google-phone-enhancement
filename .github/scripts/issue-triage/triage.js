@@ -17,7 +17,7 @@ const DEFAULT_MODELS = [
 ];
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const SETUP_URL = 'https://github.com/MorpheApp/morphe-patches-template#-ai-issue-triage';
+const SETUP_URL = 'https://github.com/MoHamed-B-M/Google-phone-enhancement#-ai-issue-triage';
 
 const REQUEST_TIMEOUT_MS = 90 * 1000;
 const RETRY_DELAY_MS = 20 * 1000;
