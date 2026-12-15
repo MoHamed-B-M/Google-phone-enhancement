@@ -1,3 +1,13 @@
+## 1.0.0 (2026-12-15)
+
+### ✨ New Features
+
+* add Google Phone performance, Material 3, and incoming-call patches ([81071ee](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/81071ee1099417370bb65aaa4ec67a158f4b3e89))
+
+### 🐛 Bug Fixes
+
+* correct Morphe 2.9 Match imports and fingerprint label ([16a546e](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/16a546ee79b8b3d413dea87849c7ef94ca45c548))
+
 ## 1.0.0-dev.1 (2026-12-15)
 
 ### ✨ New Features
