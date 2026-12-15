@@ -1,6 +1,7 @@
 package io.github.mohamedbm.googlephone
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
@@ -72,24 +73,28 @@ val shizuRecordingGatePatch = patch(
     }
 }
 
-private fun redirectUniqueCallSite(gate: Fingerprint.Match) {
+private fun redirectUniqueCallSite(gate: Match) {
     val gateClass = gate.originalMethod.definingClass
     val gateName = gate.originalMethod.name
 
     val fingerprint = Fingerprint(
         returnType = "V",
         custom = { method, _ ->
-            val body = method.implementation ?: return@custom false
-            val contextIndex = method.parameterTypes.indexOfFirst {
-                it.toString() == "Landroid/content/Context;"
-            }
-            contextIndex >= 0 && body.instructions.any { instruction ->
-                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                reference != null &&
-                    reference.definingClass == gateClass &&
-                    reference.name == gateName &&
-                    reference.returnType == "Z" &&
-                    reference.parameterTypes.isEmpty()
+            val body = method.implementation
+            if (body == null) {
+                false
+            } else {
+                val contextIndex = method.parameterTypes.indexOfFirst {
+                    it.toString() == "Landroid/content/Context;"
+                }
+                contextIndex >= 0 && body.instructions.any { instruction ->
+                    val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                    reference != null &&
+                        reference.definingClass == gateClass &&
+                        reference.name == gateName &&
+                        reference.returnType == "Z" &&
+                        reference.parameterTypes.isEmpty()
+                }
             }
         },
     )

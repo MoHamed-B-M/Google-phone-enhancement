@@ -1,6 +1,7 @@
 package io.github.mohamedbm.googlephone
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -43,7 +44,7 @@ private val PHOTO_ANCHORS = listOf("callerPhoto", "contactPhoto", "loadPhoto", "
 private val REMOTE_ANCHORS = listOf("DroidGuard", "droidguard", "remoteFlag", "RemoteConfig", "flagFetch")
 
 private fun shortCircuitWaits(label: String, anchors: List<String>, nameParts: List<String>) {
-    val found = LinkedHashMap<String, Fingerprint.Match>()
+    val found = LinkedHashMap<String, Match>()
 
     anchors.forEach { anchor ->
         val fingerprint = Fingerprint(

@@ -1,6 +1,7 @@
 package io.github.mohamedbm.googlephone
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
@@ -55,7 +56,7 @@ private fun halveAnimationDurations() {
     }
 }
 
-private fun halveLongReturns(match: Fingerprint.Match) {
+private fun halveLongReturns(match: Match) {
     val instructions = match.originalMethod.implementation?.instructions?.toList().orEmpty()
     val returnIndices = instructions.indices.filter { instructions[it].opcode == Opcode.RETURN_WIDE }
     if (returnIndices.isEmpty()) return
