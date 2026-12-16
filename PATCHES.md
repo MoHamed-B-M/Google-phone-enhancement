@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **6 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0-dev.1** (`dev`) · **8 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -11,10 +11,19 @@
 | Patch | Details |
 |---|---|
 | **Do not require telephony hardware (optional)** | Sets android:required="false" on &lt;uses-feature android:name="android.hardware.telephony" /&gt; when it is declared. |
+| **Handle rejected DroidGuard connection (clone crash fix)** | Reports a rejected DroidGuard broker connection as DEVELOPER_ERROR instead of crashing a renamed clone. |
 | **Incoming call speed and delay reduction** | Bounds non-critical caller ID, spam, photo, remote flag and DroidGuard waits and caps hardcoded incoming-call delays at 50 ms. |
 | **Material 3 in-call buttons and end-call press effect** | Adds safe ripple, pressed state and touch-target styling to in-call and end-call buttons, with optional pressed scale feedback. |
-| **Optional ShizuCallRecorder gate + redirect (experimental)** | Enables Google Phone's existing manual recording gate and, when a unique call site is found, redirects its Record button to ShizuCallRecorder. |
+| **Optional ShizuCallRecorder gate + redirect (experimental)** | Enables Google Phone's existing manual recording gate and redirects the manual Record action to ShizuCallRecorder when a unique call site is found. |
 | **Performance and UI smoothness** | Skips non-critical blur work, halves animation scales and durations without setting them to zero, and avoids blocking contact sync on startup. |
 | **Remove dialer support library declaration (optional)** | Removes &lt;uses-library android:name="com.google.android.dialer.support" /&gt; from the manifest when it is present. |
+
+---
+
+## Google Phone (Morphe clone) (com.google.android.dialer.morphe)
+
+| Patch | Details |
+|---|---|
+| **Handle rejected DroidGuard connection (clone crash fix)** | Reports a rejected DroidGuard broker connection as DEVELOPER_ERROR instead of crashing a renamed clone. |
 
 ---

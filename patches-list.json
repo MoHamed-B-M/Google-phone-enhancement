@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0",
+  "version": "1.1.0-dev.1",
   "patches": [
     {
       "name": "Do not require telephony hardware (optional)",
@@ -37,6 +37,65 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": "Standard APK"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Handle rejected DroidGuard connection (clone crash fix)",
+      "description": "Reports a rejected DroidGuard broker connection as DEVELOPER_ERROR instead of crashing a renamed clone.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.dialer",
+          "name": "Google Phone",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "249.0.1032220020-publicbeta-pixel2026",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 30,
+              "description": "Experimental public beta for Pixel 2026 devices"
+            },
+            {
+              "version": "248.0.1033038984-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Downloadable APK for non-Pixel devices"
+            },
+            {
+              "version": "248.0.1022333004",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Standard APK"
+            }
+          ]
+        },
+        {
+          "packageName": "com.google.android.dialer.morphe",
+          "name": "Google Phone (Morphe clone)",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#1A73E8",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
             }
           ]
         }
@@ -127,7 +186,7 @@
     },
     {
       "name": "Optional ShizuCallRecorder gate + redirect (experimental)",
-      "description": "Enables Google Phone's existing manual recording gate and, when a unique call site is found, redirects its Record button to ShizuCallRecorder.",
+      "description": "Enables Google Phone's existing manual recording gate and redirects the manual Record action to ShizuCallRecorder when a unique call site is found.",
       "default": false,
       "category": null,
       "compatiblePackages": [
