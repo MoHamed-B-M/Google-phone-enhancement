@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import java.util.logging.Logger
 
 private const val COUNTRY_DISABLED = "Call recording is disabled in the current country"
 private const val FEATURE_ENABLED = "Call recording is enabled by call_recording_audio system feature"
@@ -22,6 +23,8 @@ private val GATE_PROVENANCE = setOf(
 
 private const val SHIZU_PACKAGE = "com.kitsumed.shizucallrecorder"
 private const val SHIZU_ACTIVITY = "com.kitsumed.shizucallrecorder.MainActivity"
+
+private val logger = Logger.getLogger("io.github.mohamedbm.googlephone.ShizuRecordingGatePatch")
 
 /**
  * D. Optional ShizuCallRecorder gate and redirect.
@@ -109,19 +112,22 @@ private fun redirectRecordAction(gate: Match) {
     val target = when {
         preferred.size == 1 -> preferred.single()
         candidates.size == 1 -> candidates.single()
-        candidates.isEmpty() ->
-            throw PatchException("ShizuRecordingGatePatch: gate patched, but no Record-button redirect target was found")
-        else -> throw PatchException(
-            "ShizuRecordingGatePatch: gate patched, but redirect target is ambiguous: " +
-                candidates.joinToString { it.originalMethod.signature() },
-        )
+        candidates.isEmpty() -> {
+            logger.warning("ShizuRecordingGatePatch: gate patched, but no Record-button redirect target was found; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+            return
+        }
+        else -> {
+            logger.warning("ShizuRecordingGatePatch: gate patched, but redirect target is ambiguous: ${candidates.joinToString { it.originalMethod.signature() }}; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+            return
+        }
     }
 
     val contextParameterIndex = target.originalMethod.parameterTypes.indexOfFirst {
         it.toString() == "Landroid/content/Context;"
     }
     if (contextParameterIndex < 0) {
-        throw PatchException("ShizuRecordingGatePatch: redirect target has no Context parameter")
+        logger.warning("ShizuRecordingGatePatch: redirect target has no Context parameter; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+        return
     }
 
     // In an instance method p0 is `this`, so the first declared parameter is p1.
