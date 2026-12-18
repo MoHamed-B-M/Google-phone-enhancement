@@ -6,7 +6,9 @@ Morphe patches for Google Phone (`com.google.android.dialer`).
 
 Independent, toggleable patches for Google Phone that improve in-call and dialer smoothness, shorten incoming-call presentation, apply Material 3-style in-call button treatment, and optionally relax device-feature requirements or redirect manual recording to ShizuCallRecorder.
 
-Supported targets are Google Phone `248.0.1022333004` (standard APK), `248.0.1033038984-downloadable` (non-Pixel), and the experimental `249.0.1032220020-publicbeta-pixel2026` build. All patches declare `minSdk = 30`. Package identity, `InCallService`, telecom registration, provider authorities and default-dialer routing are never changed.
+Supported targets are Google Phone `251.0.1043207106-publicbeta-downloadable` (public beta for non-Pixel devices), `248.0.1022333004` (standard APK), `248.0.1033038984-downloadable` (non-Pixel), and the experimental `249.0.1032220020-publicbeta-pixel2026` build. All patches declare `minSdk = 30`. Package identity, `InCallService`, telecom registration, provider authorities and default-dialer routing are never changed.
+
+> **Note on `251.0.1043207106-publicbeta-downloadable`:** this build ships with fully obfuscated resource names and class identifiers. Resource-based styling (Material 3 in-call buttons) and name-based bytecode hooks degrade gracefully to no-ops with a warning in the Morphe log. The call-recording gate, the DroidGuard clone-crash fix and the manifest patches work normally, because they are anchored to diagnostic strings and manifest entries that survive obfuscation.
 
 ### How to use these patches
 
