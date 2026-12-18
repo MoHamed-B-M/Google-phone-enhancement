@@ -7,6 +7,9 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import java.util.logging.Logger
+
+private val logger = Logger.getLogger("io.github.mohamedbm.googlephone.PerformanceAndUiSmoothnessPatch")
 
 /**
  * A. Performance and UI smoothness.
@@ -48,11 +51,21 @@ private fun halveAnimationDurations() {
         ),
     )
 
+    var patched = 0
     fingerprints.forEach { fingerprint ->
         fingerprint.matchAllOrNull().orEmpty()
             .distinctBy { it.originalMethod.signature() }
             .take(16)
-            .forEach { match -> halveLongReturns(match) }
+            .forEach { match ->
+                halveLongReturns(match)
+                patched++
+            }
+    }
+    if (patched == 0) {
+        logger.warning(
+            "PerformanceAndUiSmoothnessPatch: no animation duration helpers found; " +
+                "skipping (build may use obfuscated method names)",
+        )
     }
 }
 
@@ -105,13 +118,19 @@ private fun halveAnimationScales() {
         },
     )
 
-    fingerprint.matchAllOrNull().orEmpty()
+    val matches = fingerprint.matchAllOrNull().orEmpty()
         .distinctBy { it.originalMethod.signature() }
         .take(12)
-        .forEach { match ->
-            // 0x3f000000 is 0.5f. It never sets the scale to zero.
-            match.method.addInstructions(0, "const/high16 t0, 0x3f000000\nreturn t0")
-        }
+    if (matches.isEmpty()) {
+        logger.warning(
+            "PerformanceAndUiSmoothnessPatch: no animation scale helpers found; " +
+                "skipping (build may use obfuscated method names)",
+        )
+    }
+    matches.forEach { match ->
+        // 0x3f000000 is 0.5f. It never sets the scale to zero.
+        match.method.addInstructions(0, "const/high16 t0, 0x3f000000\nreturn t0")
+    }
 }
 
 private fun skipNonCriticalBlur() {
@@ -131,10 +150,16 @@ private fun skipNonCriticalBlur() {
         },
     )
 
-    fingerprint.matchAllOrNull().orEmpty()
+    val matches = fingerprint.matchAllOrNull().orEmpty()
         .distinctBy { it.originalMethod.signature() }
         .take(12)
-        .forEach { match -> match.method.addInstructions(0, "return-void") }
+    if (matches.isEmpty()) {
+        logger.warning(
+            "PerformanceAndUiSmoothnessPatch: no non-critical blur helpers found; " +
+                "skipping (build may use obfuscated class names or no blur on these surfaces)",
+        )
+    }
+    matches.forEach { match -> match.method.addInstructions(0, "return-void") }
 }
 
 private fun avoidStartupSyncBlocking() {
@@ -148,6 +173,7 @@ private fun avoidStartupSyncBlocking() {
         "startupSync",
     )
 
+    var patched = 0
     anchors.forEach { anchor ->
         val fingerprint = Fingerprint(
             filters = listOf(string(anchor)),
@@ -168,6 +194,13 @@ private fun avoidStartupSyncBlocking() {
             .take(4)
             .forEach { match ->
                 match.method.addInstructions(0, earlyReturnSmali(match.originalMethod.returnType))
+                patched++
             }
+    }
+    if (patched == 0) {
+        logger.warning(
+            "PerformanceAndUiSmoothnessPatch: no startup contact-sync blockers found; " +
+                "skipping (build may use obfuscated identifiers)",
+        )
     }
 }

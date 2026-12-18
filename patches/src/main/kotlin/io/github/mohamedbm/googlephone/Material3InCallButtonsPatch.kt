@@ -4,6 +4,9 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXmlOrNull
+import java.util.logging.Logger
+
+private val logger = Logger.getLogger("io.github.mohamedbm.googlephone.Material3InCallButtonsPatch")
 
 /**
  * B. Material 3 in-call buttons and end-call press effect.
@@ -32,10 +35,16 @@ internal val inCallButtonFeedbackPatch = patch(default = false) {
             },
         )
 
-        fingerprint.matchAllOrNull().orEmpty()
+        val matches = fingerprint.matchAllOrNull().orEmpty()
             .distinctBy { it.originalMethod.signature() }
             .take(6)
-            .forEach { match ->
+        if (matches.isEmpty()) {
+            logger.warning(
+                "InCallButtonFeedbackPatch: no in-call onTouchEvent targets found; " +
+                    "skipping pressed-scale feedback (build may use obfuscated class names)",
+            )
+        }
+        matches.forEach { match ->
                 match.method.addInstructions(
                     0,
                     """
@@ -96,8 +105,10 @@ private fun applyInCallButtonResources() {
         "dialpad_fragment",
     )
 
+    var foundLayouts = 0
     layouts.forEach { name ->
         resourceXmlOrNull("res/layout/$name.xml")?.use { xml ->
+            foundLayouts++
             xml.elements().forEach { element ->
                 val id = element.attribute("android:id").orEmpty()
                 val background = element.attribute("android:background").orEmpty()
@@ -133,5 +144,12 @@ private fun applyInCallButtonResources() {
                 }
             }
         }
+    }
+    if (foundLayouts == 0) {
+        logger.warning(
+            "Material3InCallButtonsPatch: no known in-call layouts found in this build; " +
+                "skipping resource styling (the APK may use obfuscated resource names, as in " +
+                "251.0.1043207106-publicbeta-downloadable)",
+        )
     }
 }

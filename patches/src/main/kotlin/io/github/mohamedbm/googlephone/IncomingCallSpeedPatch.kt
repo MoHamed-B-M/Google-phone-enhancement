@@ -4,24 +4,28 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.literal
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import java.util.logging.Logger
+
+private val logger = Logger.getLogger("io.github.mohamedbm.googlephone.IncomingCallSpeedPatch")
 
 /**
  * C. Incoming-call speed / delay reduction.
  *
- * Every wait category is anchored by verified string filters. If a category cannot be
- * found the patch fails with a clear explanation instead of silently doing nothing.
+ * Every wait category is anchored by verified string filters. Categories that cannot be
+ * found (for example on builds with fully obfuscated identifiers such as
+ * 251.0.1043207106-publicbeta-downloadable) are skipped with a warning so the whole
+ * patch application never aborts.
  */
 @Suppress("unused")
 val incomingCallSpeedPatch = patch(
     name = "Incoming call speed and delay reduction",
-    description = "Bounds non-critical caller ID, spam, photo, remote flag and DroidGuard waits and caps hardcoded incoming-call delays at 50 ms.",
+    description = "Bounds non-critical caller ID, spam, photo, remote flag and DroidGuard waits and caps hardcoded incoming-call delays at 50 ms where identifiable.",
     default = true,
 ) {
     compatibleWith(GOOGLE_PHONE_COMPATIBILITY)
@@ -65,10 +69,11 @@ private fun shortCircuitWaits(label: String, anchors: List<String>, nameParts: L
     }
 
     if (found.isEmpty()) {
-        throw PatchException(
+        logger.warning(
             "IncomingCallSpeedPatch: no $label wait target found in ${packageMetadata.versionName}; " +
-                "the string anchors changed or this build uses different lookup classes",
+                "skipping category (string anchors changed or build uses obfuscated identifiers)",
         )
+        return
     }
 
     found.values.take(8).forEach { match ->
@@ -112,9 +117,10 @@ private fun capHardcodedDelays() {
     }
 
     if (patched == 0) {
-        throw PatchException(
+        logger.warning(
             "IncomingCallSpeedPatch: no hardcoded incoming-call delay constant found in " +
-                "${packageMetadata.versionName}; delay constants changed in this build",
+                "${packageMetadata.versionName}; skipping delay capping (build uses obfuscated " +
+                "class names, so delay sites cannot be identified safely)",
         )
     }
 }

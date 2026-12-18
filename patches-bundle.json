@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-15T16:03:31",
-  "description": "## 1.0.0 (2026-12-15)\n\n### ✨ New Features\n\n* add Google Phone performance, Material 3, and incoming-call patches ([81071ee](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/81071ee1099417370bb65aaa4ec67a158f4b3e89))\n\n### 🐛 Bug Fixes\n\n* correct Morphe 2.9 Match imports and fingerprint label ([16a546e](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/16a546ee79b8b3d413dea87849c7ef94ca45c548))",
-  "download_url": "https://github.com/MoHamed-B-M/Google-phone-enhancement/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-18T18:54:04",
+  "description": "## [1.1.0-dev.3](https://github.com/MoHamed-B-M/Google-phone-enhancement/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-12-18)\n\n### ✨ New Features\n\n* add support for Google Phone 251.0.1043207106-publicbeta-downloadable ([f252846](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/f25284699a43c18b500c86ea557ca29de6cf931a))",
+  "download_url": "https://github.com/MoHamed-B-M/Google-phone-enhancement/releases/download/v1.1.0-dev.3/patches-1.1.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.0.0",
+  "version": "1.1.0-dev.3",
   "public_key": "zncCZ8l1aluK8nSUqqlI/LiSfvp5Oo4mjg2bIpxczAY="
 }

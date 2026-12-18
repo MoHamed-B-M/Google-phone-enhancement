@@ -8,6 +8,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import java.util.logging.Logger
 
 private const val COUNTRY_DISABLED = "Call recording is disabled in the current country"
 private const val FEATURE_ENABLED = "Call recording is enabled by call_recording_audio system feature"
@@ -23,6 +24,8 @@ private val GATE_PROVENANCE = setOf(
 private const val SHIZU_PACKAGE = "com.kitsumed.shizucallrecorder"
 private const val SHIZU_ACTIVITY = "com.kitsumed.shizucallrecorder.MainActivity"
 
+private val logger = Logger.getLogger("io.github.mohamedbm.googlephone.ShizuRecordingGatePatch")
+
 /**
  * D. Optional ShizuCallRecorder gate and redirect.
  *
@@ -33,7 +36,7 @@ private const val SHIZU_ACTIVITY = "com.kitsumed.shizucallrecorder.MainActivity"
 @Suppress("unused")
 val shizuRecordingGatePatch = patch(
     name = "Optional ShizuCallRecorder gate + redirect (experimental)",
-    description = "Enables Google Phone's existing manual recording gate and, when a unique call site is found, redirects its Record button to ShizuCallRecorder.",
+    description = "Enables Google Phone's existing manual recording gate and redirects the manual Record action to ShizuCallRecorder when a unique call site is found.",
     default = false,
 ) {
     compatibleWith(GOOGLE_PHONE_COMPATIBILITY)
@@ -69,44 +72,64 @@ val shizuRecordingGatePatch = patch(
 
         val gate = selected.second
         gate.method.addInstructions(0, "const/4 t0, 0x1\nreturn t0")
-        redirectUniqueCallSite(gate)
+        redirectRecordAction(gate)
     }
 }
 
-private fun redirectUniqueCallSite(gate: Match) {
+private fun redirectRecordAction(gate: Match) {
     val gateClass = gate.originalMethod.definingClass
     val gateName = gate.originalMethod.name
 
-    val fingerprint = Fingerprint(
+    val gateCallSiteFingerprint = Fingerprint(
         returnType = "V",
         custom = { method, _ ->
             val body = method.implementation
             if (body == null) {
                 false
             } else {
-                val contextIndex = method.parameterTypes.indexOfFirst {
-                    it.toString() == "Landroid/content/Context;"
-                }
-                contextIndex >= 0 && body.instructions.any { instruction ->
-                    val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                    reference != null &&
-                        reference.definingClass == gateClass &&
-                        reference.name == gateName &&
-                        reference.returnType == "Z" &&
-                        reference.parameterTypes.isEmpty()
-                }
+                method.parameterTypes.any { it.toString() == "Landroid/content/Context;" } &&
+                    body.instructions.any { instruction ->
+                        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                        reference != null &&
+                            reference.definingClass == gateClass &&
+                            reference.name == gateName &&
+                            reference.returnType == "Z" &&
+                            reference.parameterTypes.isEmpty()
+                    }
             }
         },
     )
 
-    val candidates = fingerprint.matchAllOrNull().orEmpty()
+    val candidates = gateCallSiteFingerprint.matchAllOrNull().orEmpty()
         .distinctBy { it.originalMethod.signature() }
-    if (candidates.size != 1) return
 
-    val target = candidates.single()
+    val preferred = candidates.filter { match ->
+        val type = match.originalMethod.definingClass.lowercase()
+        val name = match.originalMethod.name.lowercase()
+        type.contains("record") || name.contains("record")
+    }
+
+    val target = when {
+        preferred.size == 1 -> preferred.single()
+        candidates.size == 1 -> candidates.single()
+        candidates.isEmpty() -> {
+            logger.warning("ShizuRecordingGatePatch: gate patched, but no Record-button redirect target was found; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+            return
+        }
+        else -> {
+            logger.warning("ShizuRecordingGatePatch: gate patched, but redirect target is ambiguous: ${candidates.joinToString { it.originalMethod.signature() }}; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+            return
+        }
+    }
+
     val contextParameterIndex = target.originalMethod.parameterTypes.indexOfFirst {
         it.toString() == "Landroid/content/Context;"
     }
+    if (contextParameterIndex < 0) {
+        logger.warning("ShizuRecordingGatePatch: redirect target has no Context parameter; skipping redirect. User can manually open ShizuCallRecorder during a call.")
+        return
+    }
+
     // In an instance method p0 is `this`, so the first declared parameter is p1.
     val contextRegister = contextParameterIndex + if (target.originalMethod.isStatic()) 0 else 1
 

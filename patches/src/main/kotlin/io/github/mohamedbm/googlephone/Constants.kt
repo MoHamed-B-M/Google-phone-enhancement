@@ -15,6 +15,11 @@ internal val GOOGLE_PHONE_COMPATIBILITY = Compatibility(
     appIconColor = GOOGLE_PHONE_ICON_COLOR,
     targets = listOf(
         AppTarget(
+            version = "251.0.1043207106-publicbeta-downloadable",
+            minSdk = 30,
+            description = "Public beta downloadable APK for non-Pixel devices",
+        ),
+        AppTarget(
             version = "249.0.1032220020-publicbeta-pixel2026",
             minSdk = 30,
             description = "Experimental public beta for Pixel 2026 devices",
