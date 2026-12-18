@@ -1,3 +1,9 @@
+## [1.1.0-dev.3](https://github.com/MoHamed-B-M/Google-phone-enhancement/compare/v1.1.0-dev.2...v1.1.0-dev.3) (2026-12-18)
+
+### ✨ New Features
+
+* add support for Google Phone 251.0.1043207106-publicbeta-downloadable ([f252846](https://github.com/MoHamed-B-M/Google-phone-enhancement/commit/f25284699a43c18b500c86ea557ca29de6cf931a))
+
 ## [1.1.0-dev.2](https://github.com/MoHamed-B-M/Google-phone-enhancement/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-17)
 
 ### 🐛 Bug Fixes

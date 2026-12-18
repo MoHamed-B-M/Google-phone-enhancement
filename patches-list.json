@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.1.0-dev.2",
+  "version": "1.1.0-dev.3",
   "patches": [
     {
       "name": "Do not require telephony hardware (optional)",
@@ -17,6 +17,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
             {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
@@ -58,6 +65,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
             {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
@@ -104,7 +118,7 @@
     },
     {
       "name": "Incoming call speed and delay reduction",
-      "description": "Bounds non-critical caller ID, spam, photo, remote flag and DroidGuard waits and caps hardcoded incoming-call delays at 50 ms.",
+      "description": "Bounds non-critical caller ID, spam, photo, remote flag and DroidGuard waits and caps hardcoded incoming-call delays at 50 ms where identifiable.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -117,6 +131,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
             {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
@@ -159,6 +180,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
+            {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
               "isExperimental": true,
@@ -199,6 +227,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
             {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
@@ -241,6 +276,13 @@
           "formFactor": "MOBILE",
           "targets": [
             {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
+            {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
               "isExperimental": true,
@@ -281,6 +323,13 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
+            {
+              "version": "251.0.1043207106-publicbeta-downloadable",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": "Public beta downloadable APK for non-Pixel devices"
+            },
             {
               "version": "249.0.1032220020-publicbeta-pixel2026",
               "versionCodes": null,
